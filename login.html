@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - College Management</title>
+    <link rel="stylesheet" type="text/css" href="style.css">
+    <script src="https://kit.fontawesome.com/d9909f617b.js" crossorigin="anonymous"></script>
+</head>
+<body>
+<div class="container">
+    <div class="menu">
+        <ul>
+            <li><a href="home.html">Home</a></li>
+            <li><a href="login.html" class="active">Login</a></li>
+            <li><a href="insert.html">Add Student</a></li>
+            <li><a href="stFee.html">Student Fee</a></li>
+        
+        </ul>
+    </div>
+
+    <div class="form-box">
+        <h1>College Management</h1>
+        <h2>Student Login</h2>
+        <form id="loginForm">
+            <div class="input-field">
+                <i class="fa-solid fa-user"></i>
+                <input type="text" id="username" placeholder="Username" required>
+            </div>
+            <div class="input-field">
+                <i class="fa-solid fa-lock"></i>
+                <input type="password" id="password" placeholder="Password" required>
+            </div>
+            <p class="forgot-password">Forgot password? <a href="#">Click Here</a></p>
+            <div class="btn-field">
+                <button type="submit">Login</button>
+                <a href="register.html" class="secondary-btn">Register</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+    document.getElementById('loginForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        
+        // 1. Get input values
+        const username = document.getElementById('username').value;
+        const password = document.getElementById('password').value;
+        
+        // 2. Basic validation
+        if (!username || !password) {
+            alert('Please enter both username and password');
+            return;
+        }
+        
+        // 3. Check credentials (in real app, this would call your backend)
+        const storedUser = localStorage.getItem('registeredUser');
+        
+        if (storedUser) {
+            const user = JSON.parse(storedUser);
+            
+            // 4. Verify credentials
+            if (user.username === username && user.password === password) {
+                alert('Login successful! Redirecting...');
+                // 5. Redirect to dashboard/home after login
+                window.location.href = 'home.html';
+            } else {
+                alert('Invalid username or password');
+            }
+        } else {
+            alert('No registered users found. Please register first.');
+        }
+    });
+</script>
+</body>
+</html>
